@@ -1,0 +1,101 @@
+name: hisaab_plus
+description: HisaabPlus v3.0 Advanced Edition - Professional Business Management | English Only | Gemini AI | Advanced Parties System | Multi-currency Support
+
+publish_to: 'none'
+version: 3.0.0+5
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  provider: ^6.1.2
+
+  # Database
+  sqflite: ^2.3.0
+  sqflite_common_ffi: ^2.3.0
+  sqflite_common_ffi_web: ^0.4.0
+  path: ^1.8.3
+
+  # Charts and Analytics
+  fl_chart: ^0.68.0
+
+  # Date & Time
+  intl: ^0.19.0
+
+  # UI Components
+  cupertino_icons: ^1.0.6
+  material_design_icons_flutter: ^7.0.7296
+
+  # Enhanced PDF Generation
+  pdf: ^3.11.0
+  printing: ^5.12.0
+
+  # File Operations
+  path_provider: ^2.1.2
+
+  # Image Operations
+  image_picker: ^1.0.7
+
+  # Permissions
+  permission_handler: ^11.3.1
+
+  # HTTP for Gemini AI
+  http: ^1.2.1
+
+  # Local Storage
+  shared_preferences: ^2.2.3
+
+  # Firebase Core (for future features)
+  firebase_core: ^2.32.0
+
+  # Advanced Features
+  url_launcher: ^6.2.6
+  package_info_plus: ^8.0.0
+  device_info_plus: ^10.1.0
+  
+  # WhatsApp Integration
+  share_plus: ^7.2.2
+  
+  # Google Drive Cloud Sync
+  google_sign_in: ^6.2.1
+  googleapis: ^13.2.0
+  
+  # Connectivity & Network
+  connectivity_plus: ^6.0.1
+  
+  # Advanced Charts for Analytics
+  syncfusion_flutter_charts: ^25.2.3
+  
+  # Notifications
+  flutter_local_notifications: ^17.0.0
+  
+  # Web Support for Web Dashboard
+  universal_html: ^2.2.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^4.0.0
+  build_runner: ^2.4.9
+
+flutter:
+  uses-material-design: true
+
+  # App assets
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/logos/
+
+  # Custom fonts (if needed)
+  # fonts:
+  #   - family: Inter
+  #     fonts:
+  #       - asset: assets/fonts/Inter-Regular.ttf
+  #       - asset: assets/fonts/Inter-Bold.ttf
+  #         weight: 700
