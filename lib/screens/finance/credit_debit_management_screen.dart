@@ -994,10 +994,14 @@ class _AccountDialogState extends State<AccountDialog> {
         id: widget.account?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
         partyId: widget.account?.partyId ?? 'party_${DateTime.now().millisecondsSinceEpoch}',
         partyName: _partyNameController.text,
+        name: _partyNameController.text, // Using party name as account name
+        email: widget.account?.email ?? '', // Default empty email
+        phone: widget.account?.phone ?? '', // Default empty phone
+        accountType: AccountType.receivable, // Default to receivable
         creditLimit: double.parse(_creditLimitController.text),
         currentBalance: widget.account?.currentBalance ?? 0,
         transactions: widget.account?.transactions ?? [],
-        lastTransactionDate: widget.account?.lastTransactionDate ?? DateTime.now(),
+        lastTransactionDate: widget.account?.lastTransactionDate,
       );
 
       final financialService = context.read<FinancialService>();

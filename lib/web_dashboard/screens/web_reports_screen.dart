@@ -565,7 +565,7 @@ class _WebReportsScreenState extends State<WebReportsScreen> {
           children: [
             _buildSummaryCard(
               title: 'Total Revenue',
-              value: PKRFormatter.format(250000),
+              value: (250000.0).toPKR(),
               icon: Icons.trending_up,
               color: Colors.green,
               change: '+15%',
@@ -573,7 +573,7 @@ class _WebReportsScreenState extends State<WebReportsScreen> {
             const SizedBox(height: 16),
             _buildSummaryCard(
               title: 'Total Expenses',
-              value: PKRFormatter.format(150000),
+              value: (150000.0).toPKR(),
               icon: Icons.trending_down,
               color: Colors.red,
               change: '+8%',
@@ -581,7 +581,7 @@ class _WebReportsScreenState extends State<WebReportsScreen> {
             const SizedBox(height: 16),
             _buildSummaryCard(
               title: 'Net Profit',
-              value: PKRFormatter.format(100000),
+              value: (100000.0).toPKR(),
               icon: Icons.account_balance,
               color: Colors.blue,
               change: '+22%',
@@ -589,7 +589,7 @@ class _WebReportsScreenState extends State<WebReportsScreen> {
             const SizedBox(height: 16),
             _buildSummaryCard(
               title: 'Stock Value',
-              value: PKRFormatter.format(inventoryService.totalStockValue),
+              value: inventoryService.totalStockValue.toPKR(),
               icon: Icons.inventory,
               color: Colors.orange,
               change: '+5%',

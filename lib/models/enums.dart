@@ -157,19 +157,29 @@ enum StockMovementType {
 // User Permissions
 enum Permission {
   viewDashboard,
+  editDashboard,
   createInvoice,
   viewInvoice,
   editInvoice,
   deleteInvoice,
   viewReports,
+  editReports,
   manageInventory,
+  viewInventory,
+  adjustStock,
   manageCustomers,
   manageVendors,
+  manageAccounts,
   viewSettings,
   editSettings,
+  manageSettings,
   manageUsers,
+  viewUsers,
   exportData,
-  importData;
+  importData,
+  manageBackup,
+  accessAuditTrail,
+  manageIntegrations;
 
   String get displayName {
     switch (this) {
@@ -304,6 +314,21 @@ enum CurrencyType {
         return 'Euro';
       case CurrencyType.gbp:
         return 'British Pound';
+    }
+  }
+}
+
+// Account Types for Credit/Debit management
+enum AccountType {
+  receivable,
+  payable;
+
+  String get displayName {
+    switch (this) {
+      case AccountType.receivable:
+        return 'Receivable';
+      case AccountType.payable:
+        return 'Payable';
     }
   }
 }

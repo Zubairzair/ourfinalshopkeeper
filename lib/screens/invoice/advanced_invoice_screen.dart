@@ -602,7 +602,7 @@ class _AdvancedInvoiceScreenState extends State<AdvancedInvoiceScreen>
                         children: [
                           Expanded(flex: 3, child: Text(item.description)),
                           Expanded(flex: 1, child: Text('${item.quantity}', textAlign: TextAlign.center)),
-                          Expanded(flex: 2, child: Text(item.rate.toPKR(), textAlign: TextAlign.right)),
+                          Expanded(flex: 2, child: Text(item.unitPrice.toPKR(), textAlign: TextAlign.right)),
                           Expanded(flex: 2, child: Text(item.total.toPKR(), textAlign: TextAlign.right, style: TextStyle(fontWeight: FontWeight.w600))),
                         ],
                       ),
@@ -830,7 +830,7 @@ class _AdvancedInvoiceScreenState extends State<AdvancedInvoiceScreen>
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text('Qty: ${item.quantity}'),
-                Text('Rate: ${item.rate.toPKR()}'),
+                Text('Rate: ${item.unitPrice.toPKR()}'),
                 Text(
                   'Total: ${item.total.toPKR()}',
                   style: TextStyle(

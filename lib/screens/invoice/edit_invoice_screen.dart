@@ -52,8 +52,8 @@ class _EditInvoiceScreenState extends State<EditInvoiceScreen> {
       productName: item.productName,
       description: item.description,
       quantity: item.quantity,
-      rate: item.rate,
-      amount: item.amount,
+      unitPrice: item.unitPrice,
+      lineTotal: item.lineTotal,
     )).toList();
     
     WidgetsBinding.instance.addPostFrameCallback((_) {

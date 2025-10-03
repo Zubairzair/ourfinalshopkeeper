@@ -193,7 +193,7 @@ class _WebInventoryScreenState extends State<WebInventoryScreen> {
         Expanded(
           child: _buildStatCard(
             title: 'Total Stock Value',
-            value: PKRFormatter.format(inventoryService.totalStockValue),
+            value: inventoryService.totalStockValue.toPKR(),
             icon: Icons.account_balance,
             color: Colors.green,
           ),
@@ -423,7 +423,7 @@ class _WebInventoryScreenState extends State<WebInventoryScreen> {
           Expanded(
             flex: 2,
             child: Text(
-              PKRFormatter.format(product.sellingPrice),
+              PKRFormatter.formatPKR(product.sellingPrice),
               textAlign: TextAlign.center,
             ),
           ),
@@ -432,7 +432,7 @@ class _WebInventoryScreenState extends State<WebInventoryScreen> {
           Expanded(
             flex: 2,
             child: Text(
-              PKRFormatter.format(product.stockValue),
+              PKRFormatter.formatPKR(product.stockValue),
               textAlign: TextAlign.center,
               style: const TextStyle(fontWeight: FontWeight.w600),
             ),

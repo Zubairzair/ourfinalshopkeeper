@@ -5,7 +5,22 @@ enum UserRole {
   manager,
   staff,
   accountant,
-  viewer
+  viewer;
+
+  String get displayName {
+    switch (this) {
+      case UserRole.owner:
+        return 'Owner';
+      case UserRole.manager:
+        return 'Manager';
+      case UserRole.staff:
+        return 'Staff';
+      case UserRole.accountant:
+        return 'Accountant';
+      case UserRole.viewer:
+        return 'Viewer';
+    }
+  }
 }
 
 enum Permission {

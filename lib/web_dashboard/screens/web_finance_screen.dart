@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../services/theme_service.dart';
 import '../../services/financial_service.dart';
 import '../../models/financial_models.dart';
+import '../../models/enums.dart';
 import '../../utils/currency_formatter.dart';
 
 class WebFinanceScreen extends StatefulWidget {
@@ -172,7 +173,7 @@ class _WebFinanceScreenState extends State<WebFinanceScreen> {
         Expanded(
           child: _buildStatCard(
             title: 'Total Receivables',
-            value: PKRFormatter.format(financialService.totalReceivables),
+            value: financialService.totalReceivables.toPKR(),
             icon: Icons.trending_up,
             color: Colors.green,
           ),
@@ -181,7 +182,7 @@ class _WebFinanceScreenState extends State<WebFinanceScreen> {
         Expanded(
           child: _buildStatCard(
             title: 'Total Payables',
-            value: PKRFormatter.format(financialService.totalPayables),
+            value: financialService.totalPayables.toPKR(),
             icon: Icons.trending_down,
             color: Colors.red,
           ),
@@ -421,7 +422,7 @@ class _WebFinanceScreenState extends State<WebFinanceScreen> {
           Expanded(
             flex: 2,
             child: Text(
-              PKRFormatter.format(account.currentBalance.abs()),
+              PKRFormatter.formatPKR(account.currentBalance.abs()),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontWeight: FontWeight.w600,

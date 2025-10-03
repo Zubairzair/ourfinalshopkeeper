@@ -9,6 +9,7 @@ import '../services/inventory_service.dart';
 import '../services/financial_service.dart';
 import '../services/cloud_sync_service.dart';
 import '../utils/currency_formatter.dart';
+import '../models/enums.dart';
 import 'widgets/web_sidebar.dart';
 import 'widgets/web_dashboard_overview.dart';
 import 'screens/web_inventory_screen.dart';

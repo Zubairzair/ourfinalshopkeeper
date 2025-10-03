@@ -1,13 +1,19 @@
 // Financial management کے لیے advanced models
 
+import 'enums.dart';
+
 class CreditDebitAccount {
   final String id;
   final String partyId;
   final String partyName;
+  final String name; // Account display name
+  final String email;
+  final String phone;
+  final AccountType accountType;
   final double creditLimit;
   final double currentBalance; // Positive = they owe us, Negative = we owe them
   final List<CreditDebitTransaction> transactions;
-  final DateTime lastTransactionDate;
+  final DateTime? lastTransactionDate;
   final int daysOverdue;
   final bool isActive;
 
@@ -15,10 +21,14 @@ class CreditDebitAccount {
     required this.id,
     required this.partyId,
     required this.partyName,
+    required this.name,
+    required this.email,
+    required this.phone,
+    required this.accountType,
     required this.creditLimit,
     required this.currentBalance,
     required this.transactions,
-    required this.lastTransactionDate,
+    this.lastTransactionDate,
     this.daysOverdue = 0,
     this.isActive = true,
   });
@@ -32,10 +42,14 @@ class CreditDebitAccount {
       'id': id,
       'partyId': partyId,
       'partyName': partyName,
+      'name': name,
+      'email': email,
+      'phone': phone,
+      'accountType': accountType.toString(),
       'creditLimit': creditLimit,
       'currentBalance': currentBalance,
       'transactions': transactions.map((t) => t.toJson()).toList(),
-      'lastTransactionDate': lastTransactionDate.toIso8601String(),
+      'lastTransactionDate': lastTransactionDate?.toIso8601String(),
       'daysOverdue': daysOverdue,
       'isActive': isActive,
     };
@@ -46,12 +60,21 @@ class CreditDebitAccount {
       id: json['id'],
       partyId: json['partyId'],
       partyName: json['partyName'],
+      name: json['name'] ?? json['partyName'], // fallback to partyName
+      email: json['email'] ?? '',
+      phone: json['phone'] ?? '',
+      accountType: AccountType.values.firstWhere(
+        (type) => type.toString() == json['accountType'],
+        orElse: () => AccountType.receivable,
+      ),
       creditLimit: json['creditLimit'].toDouble(),
       currentBalance: json['currentBalance'].toDouble(),
       transactions: (json['transactions'] as List)
           .map((t) => CreditDebitTransaction.fromJson(t))
           .toList(),
-      lastTransactionDate: DateTime.parse(json['lastTransactionDate']),
+      lastTransactionDate: json['lastTransactionDate'] != null 
+          ? DateTime.parse(json['lastTransactionDate'])
+          : null,
       daysOverdue: json['daysOverdue'] ?? 0,
       isActive: json['isActive'] ?? true,
     );

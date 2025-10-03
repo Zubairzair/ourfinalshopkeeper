@@ -23,6 +23,10 @@ class Invoice {
   final String? notes;
   final DateTime createdAt;
   final DateTime updatedAt;
+  
+  // Additional properties for backward compatibility
+  final double gstRate;
+  final double gstAmount;
 
   Invoice({
     this.id,
@@ -41,6 +45,8 @@ class Invoice {
     this.currency = 'PKR',
     this.paymentTerms = 'Net 30',
     this.notes,
+    this.gstRate = 0.0,
+    this.gstAmount = 0.0,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) : createdAt = createdAt ?? DateTime.now(),
@@ -209,6 +215,8 @@ class Invoice {
     String? currency,
     String? paymentTerms,
     String? notes,
+    double? gstRate,
+    double? gstAmount,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -229,6 +237,8 @@ class Invoice {
       currency: currency ?? this.currency,
       paymentTerms: paymentTerms ?? this.paymentTerms,
       notes: notes ?? this.notes,
+      gstRate: gstRate ?? this.gstRate,
+      gstAmount: gstAmount ?? this.gstAmount,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
@@ -259,6 +269,10 @@ class InvoiceItem {
   final double unitPrice;
   final String unit;
   final double lineTotal;
+
+  // Getter aliases for backward compatibility
+  double get rate => unitPrice;
+  double get amount => lineTotal;
 
   InvoiceItem({
     this.id,

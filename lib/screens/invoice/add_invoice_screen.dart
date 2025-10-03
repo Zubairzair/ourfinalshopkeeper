@@ -296,9 +296,9 @@ class _AddInvoiceScreenState extends State<AddInvoiceScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text('Qty: ${item.quantity}'),
-                Text('Rate: Rs.${item.rate.toStringAsFixed(2)}'),
+                Text('Rate: Rs.${item.unitPrice.toStringAsFixed(2)}'),
                 Text(
-                  'Amount: Rs.${item.amount.toStringAsFixed(2)}',
+                  'Amount: Rs.${item.lineTotal.toStringAsFixed(2)}',
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ],
@@ -310,7 +310,7 @@ class _AddInvoiceScreenState extends State<AddInvoiceScreen> {
   }
 
   Widget _buildTotalSection() {
-    final subtotal = _items.fold(0.0, (sum, item) => sum + item.amount);
+    final subtotal = _items.fold(0.0, (sum, item) => sum + item.lineTotal);
     final salesTaxAmount = (subtotal * _salesTaxRate) / 100;
     final total = subtotal + salesTaxAmount;
 
@@ -470,7 +470,7 @@ class _AddInvoiceScreenState extends State<AddInvoiceScreen> {
       return;
     }
 
-    final subtotal = _items.fold(0.0, (sum, item) => sum + item.amount);
+    final subtotal = _items.fold(0.0, (sum, item) => sum + item.lineTotal);
     final salesTaxAmount = (subtotal * _salesTaxRate) / 100;
     final total = subtotal + salesTaxAmount;
 
@@ -480,6 +480,7 @@ class _AddInvoiceScreenState extends State<AddInvoiceScreen> {
     final invoice = Invoice(
       id: 'inv_${DateTime.now().millisecondsSinceEpoch}',
       invoiceNumber: invoiceNumber,
+      customerId: 0, // Default customer ID
       customerName: _customerNameController.text,
       customerPhone: _customerPhoneController.text,
       customerEmail: _customerEmailController.text,
@@ -668,9 +669,9 @@ class _AddItemDialogState extends State<_AddItemDialog> {
       invoiceId: '', // Will be set when adding to invoice
       productName: _productNameController.text,
       description: _descriptionController.text,
-      quantity: quantity,
-      rate: rate,
-      amount: amount,
+      quantity: quantity.toDouble(),
+      unitPrice: rate,
+      lineTotal: amount,
     );
 
     widget.onItemAdded(item);
