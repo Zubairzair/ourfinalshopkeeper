@@ -185,6 +185,8 @@ enum Permission {
     switch (this) {
       case Permission.viewDashboard:
         return 'View Dashboard';
+      case Permission.editDashboard:
+        return 'Edit Dashboard';
       case Permission.createInvoice:
         return 'Create Invoice';
       case Permission.viewInvoice:
@@ -195,22 +197,40 @@ enum Permission {
         return 'Delete Invoice';
       case Permission.viewReports:
         return 'View Reports';
+      case Permission.editReports:
+        return 'Edit Reports';
       case Permission.manageInventory:
         return 'Manage Inventory';
+      case Permission.viewInventory:
+        return 'View Inventory';
+      case Permission.adjustStock:
+        return 'Adjust Stock';
       case Permission.manageCustomers:
         return 'Manage Customers';
       case Permission.manageVendors:
         return 'Manage Vendors';
+      case Permission.manageAccounts:
+        return 'Manage Accounts';
       case Permission.viewSettings:
         return 'View Settings';
       case Permission.editSettings:
         return 'Edit Settings';
+      case Permission.manageSettings:
+        return 'Manage Settings';
       case Permission.manageUsers:
         return 'Manage Users';
+      case Permission.viewUsers:
+        return 'View Users';
       case Permission.exportData:
         return 'Export Data';
       case Permission.importData:
         return 'Import Data';
+      case Permission.manageBackup:
+        return 'Manage Backup';
+      case Permission.accessAuditTrail:
+        return 'Access Audit Trail';
+      case Permission.manageIntegrations:
+        return 'Manage Integrations';
     }
   }
 }

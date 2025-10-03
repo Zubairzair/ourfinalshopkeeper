@@ -147,7 +147,7 @@ class _WebDashboardOverviewState extends State<WebDashboardOverview> {
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 8,
                 offset: const Offset(0, 2),
               ),
@@ -161,7 +161,7 @@ class _WebDashboardOverviewState extends State<WebDashboardOverview> {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: color.withOpacity(0.1),
+                      color: color.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Icon(
@@ -175,8 +175,8 @@ class _WebDashboardOverviewState extends State<WebDashboardOverview> {
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       color: isPositive 
-                          ? Colors.green.withOpacity(0.1) 
-                          : Colors.red.withOpacity(0.1),
+                          ? Colors.green.withValues(alpha: 0.1) 
+                          : Colors.red.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
@@ -236,7 +236,7 @@ class _WebDashboardOverviewState extends State<WebDashboardOverview> {
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 8,
                 offset: const Offset(0, 2),
               ),
@@ -295,13 +295,13 @@ class _WebDashboardOverviewState extends State<WebDashboardOverview> {
         verticalInterval: 1,
         getDrawingHorizontalLine: (value) {
           return FlLine(
-            color: Colors.grey.withOpacity(0.2),
+            color: Colors.grey.withValues(alpha: 0.2),
             strokeWidth: 1,
           );
         },
         getDrawingVerticalLine: (value) {
           return FlLine(
-            color: Colors.grey.withOpacity(0.2),
+            color: Colors.grey.withValues(alpha: 0.2),
             strokeWidth: 1,
           );
         },
@@ -359,7 +359,7 @@ class _WebDashboardOverviewState extends State<WebDashboardOverview> {
       ),
       borderData: FlBorderData(
         show: true,
-        border: Border.all(color: Colors.grey.withOpacity(0.2)),
+        border: Border.all(color: Colors.grey.withValues(alpha: 0.2)),
       ),
       minX: 0,
       maxX: 7,
@@ -381,7 +381,7 @@ class _WebDashboardOverviewState extends State<WebDashboardOverview> {
           gradient: LinearGradient(
             colors: [
               themeService.primaryColor,
-              themeService.primaryColor.withOpacity(0.3),
+              themeService.primaryColor.withValues(alpha: 0.3),
             ],
           ),
           barWidth: 3,
@@ -393,8 +393,8 @@ class _WebDashboardOverviewState extends State<WebDashboardOverview> {
             show: true,
             gradient: LinearGradient(
               colors: [
-                themeService.primaryColor.withOpacity(0.3),
-                themeService.primaryColor.withOpacity(0.0),
+                themeService.primaryColor.withValues(alpha: 0.3),
+                themeService.primaryColor.withValues(alpha: 0.0),
               ],
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
@@ -421,7 +421,7 @@ class _WebDashboardOverviewState extends State<WebDashboardOverview> {
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -526,7 +526,7 @@ class _WebDashboardOverviewState extends State<WebDashboardOverview> {
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 8,
                 offset: const Offset(0, 2),
               ),
@@ -582,7 +582,7 @@ class _WebDashboardOverviewState extends State<WebDashboardOverview> {
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -657,7 +657,7 @@ class _WebDashboardOverviewState extends State<WebDashboardOverview> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: Colors.grey.withOpacity(0.1),
+              color: Colors.grey.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(
@@ -713,7 +713,7 @@ class _WebDashboardOverviewState extends State<WebDashboardOverview> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(

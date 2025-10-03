@@ -253,7 +253,7 @@ class InvoiceProvider with ChangeNotifier {
   }
 
   // Generate unique invoice number
-  String generateNextInvoiceNumber() {
+  String generateInvoiceNumber() {
     final now = DateTime.now();
     final year = now.year.toString().substring(2);
     final month = now.month.toString().padLeft(2, '0');
@@ -268,6 +268,9 @@ class InvoiceProvider with ChangeNotifier {
     final count = todayInvoices + 1;
     return 'INV$year$month${count.toString().padLeft(3, '0')}';
   }
+
+  // Alias for backward compatibility
+  String generateNextInvoiceNumber() => generateInvoiceNumber();
 
   // Calculate monthly revenue
   double getMonthlyRevenue(int year, int month) {

@@ -273,6 +273,7 @@ class InvoiceItem {
   // Getter aliases for backward compatibility
   double get rate => unitPrice;
   double get amount => lineTotal;
+  double get total => lineTotal;
 
   InvoiceItem({
     this.id,

@@ -30,7 +30,7 @@ class WebSidebar extends StatelessWidget {
                 : Colors.white,
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.1),
+                color: Colors.black.withValues(alpha: 0.1),
                 blurRadius: 8,
                 offset: const Offset(2, 0),
               ),
@@ -51,7 +51,7 @@ class WebSidebar extends StatelessWidget {
                         gradient: LinearGradient(
                           colors: [
                             themeService.primaryColor,
-                            themeService.primaryColor.withOpacity(0.8),
+                            themeService.primaryColor.withValues(alpha: 0.8),
                           ],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
@@ -222,7 +222,7 @@ class WebSidebar extends StatelessWidget {
               height: 40,
               decoration: BoxDecoration(
                 color: isSelected 
-                    ? themeService.primaryColor.withOpacity(0.2)
+                    ? themeService.primaryColor.withValues(alpha: 0.2)
                     : Colors.transparent,
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -271,7 +271,7 @@ class WebSidebar extends StatelessWidget {
           ),
         ),
         selected: isSelected,
-        selectedTileColor: themeService.primaryColor.withOpacity(0.1),
+        selectedTileColor: themeService.primaryColor.withValues(alpha: 0.1),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
         ),

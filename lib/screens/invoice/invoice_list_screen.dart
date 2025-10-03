@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../../providers/invoice_provider.dart';
 import '../../models/invoice.dart';
+import '../../models/enums.dart';
 import 'add_invoice_screen.dart';
 import 'invoice_detail_screen.dart';
 
@@ -101,7 +103,7 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
             _selectedFilter = value;
           });
         },
-        selectedColor: const Color(0xFF1976D2).withOpacity(0.2),
+        selectedColor: const Color(0xFF1976D2).withValues(alpha: 0.2),
         checkmarkColor: const Color(0xFF1976D2),
       ),
     );
@@ -117,7 +119,7 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
               Expanded(
                 child: _buildSummaryCard(
                   'Total Sales',
-                  'Rs.${invoiceProvider.totalSales.toStringAsFixed(2)}',
+                  'Rs.${invoiceProvider.totalRevenue.toStringAsFixed(2)}',
                   Icons.trending_up,
                   Colors.green,
                 ),
@@ -152,7 +154,7 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
                 Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.1),
+                    color: color.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -261,7 +263,7 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  _buildStatusChip(invoice.status, isOverdue),
+                  _buildStatusChip(invoice.status.displayName, isOverdue),
                 ],
               ),
               const SizedBox(height: 8),
@@ -325,14 +327,14 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
                   ),
                 ],
               ),
-              if (invoice.status == 'pending') ...[
+              if (invoice.status == InvoiceStatus.sent) ...[
                 const SizedBox(height: 12),
                 Row(
                   children: [
                     Expanded(
                       child: OutlinedButton(
                         onPressed: () {
-                          provider.updateInvoiceStatus(invoice.id, 'paid');
+                          provider.updateInvoiceStatus(invoice.id ?? '', InvoiceStatus.paid);
                         },
                         child: const Text('Mark as Paid'),
                       ),
@@ -380,7 +382,7 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Text(
@@ -402,9 +404,10 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
       if (_selectedFilter == 'overdue') {
         final now = DateTime.now();
         filtered = invoices.where((invoice) => 
-            invoice.status == 'pending' && invoice.dueDate.isBefore(now)).toList();
+            invoice.status == InvoiceStatus.sent && invoice.dueDate.isBefore(now)).toList();
       } else {
-        filtered = invoices.where((invoice) => invoice.status == _selectedFilter).toList();
+        final statusEnum = InvoiceStatus.fromString(_selectedFilter);
+        filtered = invoices.where((invoice) => invoice.status == statusEnum).toList();
       }
     }
 
@@ -434,7 +437,7 @@ class _InvoiceListScreenState extends State<InvoiceListScreen> {
             ),
             TextButton(
               onPressed: () {
-                provider.deleteInvoice(invoice.id);
+                provider.deleteInvoice(invoice.id ?? '');
                 Navigator.of(context).pop();
               },
               style: TextButton.styleFrom(

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../models/invoice.dart';
-import '../../services/pdf_service.dart';
 
 class InvoiceDetailScreen extends StatelessWidget {
   final Invoice invoice;
@@ -87,7 +86,7 @@ class InvoiceDetailScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                _buildStatusChip(invoice.status, isOverdue),
+                _buildStatusChip(invoice.status.displayName, isOverdue),
               ],
             ),
             const SizedBox(height: 16),
@@ -308,7 +307,7 @@ class InvoiceDetailScreen extends StatelessWidget {
 
   Widget _buildTotalSection() {
     return Card(
-      color: const Color(0xFF1976D2).withOpacity(0.1),
+      color: const Color(0xFF1976D2).withValues(alpha: 0.1),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Row(
@@ -387,7 +386,7 @@ class InvoiceDetailScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Text(
@@ -402,17 +401,12 @@ class InvoiceDetailScreen extends StatelessWidget {
   }
 
   void _shareInvoice(BuildContext context) async {
-    try {
-      await PdfService.instance.shareInvoice(invoice);
-    } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error sharing invoice: $e'),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
-    }
+    // TODO: Implement PDF sharing functionality
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('PDF sharing feature coming soon!'),
+        backgroundColor: Colors.blue,
+      ),
+    );
   }
 }

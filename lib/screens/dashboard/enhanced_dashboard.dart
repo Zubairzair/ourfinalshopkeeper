@@ -127,7 +127,7 @@ class _EnhancedDashboardState extends State<EnhancedDashboard>
                           Text(
                             'Good Morning!',
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.9),
+                              color: Colors.white.withValues(alpha: 0.9),
                               fontSize: 16,
                             ),
                           ),
@@ -144,7 +144,7 @@ class _EnhancedDashboardState extends State<EnhancedDashboard>
                       Container(
                         padding: EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.2),
+                          color: Colors.white.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Icon(
@@ -215,14 +215,14 @@ class _EnhancedDashboardState extends State<EnhancedDashboard>
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            color.withOpacity(0.8),
-            color.withOpacity(0.6),
+            color.withValues(alpha: 0.8),
+            color.withValues(alpha: 0.6),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: color.withOpacity(0.3),
+            color: color.withValues(alpha: 0.3),
             spreadRadius: 0,
             blurRadius: 12,
             offset: Offset(0, 4),
@@ -239,7 +239,7 @@ class _EnhancedDashboardState extends State<EnhancedDashboard>
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: Colors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
@@ -257,7 +257,7 @@ class _EnhancedDashboardState extends State<EnhancedDashboard>
           Text(
             title,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.9),
+              color: Colors.white.withValues(alpha: 0.9),
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
@@ -311,10 +311,10 @@ class _EnhancedDashboardState extends State<EnhancedDashboard>
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 0,
             blurRadius: 8,
             offset: Offset(0, 2),
@@ -326,7 +326,7 @@ class _EnhancedDashboardState extends State<EnhancedDashboard>
           Container(
             padding: EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icon, color: color, size: 24),
@@ -368,7 +368,7 @@ class _EnhancedDashboardState extends State<EnhancedDashboard>
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.withOpacity(0.1),
+                  color: Colors.grey.withValues(alpha: 0.1),
                   spreadRadius: 0,
                   blurRadius: 12,
                   offset: Offset(0, 4),
@@ -453,7 +453,7 @@ class _EnhancedDashboardState extends State<EnhancedDashboard>
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.withOpacity(0.1),
+                  color: Colors.grey.withValues(alpha: 0.1),
                   spreadRadius: 0,
                   blurRadius: 8,
                   offset: Offset(0, 2),
@@ -502,7 +502,7 @@ class _EnhancedDashboardState extends State<EnhancedDashboard>
         Container(
           padding: EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Icon(icon, color: color, size: 20),
@@ -577,7 +577,7 @@ class _EnhancedDashboardState extends State<EnhancedDashboard>
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.withOpacity(0.1),
+                  color: Colors.grey.withValues(alpha: 0.1),
                   spreadRadius: 0,
                   blurRadius: 12,
                   offset: Offset(0, 4),

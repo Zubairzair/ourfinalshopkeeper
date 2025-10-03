@@ -1,4 +1,7 @@
 // User management اور role-based access کے لیے models
+// User management اور role-based access کے لیے models
+
+import 'enums.dart';
 
 enum UserRole {
   owner,
@@ -21,43 +24,6 @@ enum UserRole {
         return 'Viewer';
     }
   }
-}
-
-enum Permission {
-  // Dashboard permissions
-  viewDashboard,
-  editDashboard,
-  
-  // Invoice permissions
-  createInvoice,
-  editInvoice,
-  deleteInvoice,
-  viewInvoice,
-  
-  // Inventory permissions
-  manageInventory,
-  viewInventory,
-  adjustStock,
-  
-  // Financial permissions
-  viewReports,
-  editReports,
-  manageAccounts,
-  
-  // User management
-  manageUsers,
-  viewUsers,
-  
-  // Settings
-  manageSettings,
-  viewSettings,
-  
-  // Backup/Sync
-  manageBackup,
-  
-  // Advanced features
-  accessAuditTrail,
-  manageIntegrations,
 }
 
 class AppUser {

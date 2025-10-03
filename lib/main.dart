@@ -34,7 +34,7 @@ import 'providers/inventory_provider.dart';
 import 'providers/customer_provider.dart';
 
 // Import models
-import 'models/user_models.dart';
+import 'models/enums.dart';
 
 // Import utilities
 import 'utils/currency_formatter.dart';
@@ -281,7 +281,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                   gradient: LinearGradient(
                     colors: [
                       themeService.primaryColor,
-                      themeService.primaryColor.withOpacity(0.8),
+                      themeService.primaryColor.withValues(alpha: 0.8),
                     ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -690,7 +690,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           gradient: LinearGradient(
             colors: [
               Theme.of(context).primaryColor,
-              Theme.of(context).primaryColor.withOpacity(0.8),
+              Theme.of(context).primaryColor.withValues(alpha: 0.8),
             ],
           ),
           borderRadius: BorderRadius.circular(12),

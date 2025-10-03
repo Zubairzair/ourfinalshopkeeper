@@ -320,7 +320,7 @@ class ChatBotScreenState extends State<ChatBotScreen> with TickerProviderStateMi
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF2E7D32).withOpacity(0.3),
+                        color: const Color(0xFF2E7D32).withValues(alpha: 0.3),
                         blurRadius: 4,
                         offset: const Offset(0, 2),
                       ),

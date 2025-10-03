@@ -84,7 +84,7 @@ class _WebSettingsScreenState extends State<WebSettingsScreen> {
                           ),
                         ),
                         selected: isSelected,
-                        selectedTileColor: themeService.primaryColor.withOpacity(0.1),
+                        selectedTileColor: themeService.primaryColor.withValues(alpha: 0.1),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -281,7 +281,7 @@ class _WebSettingsScreenState extends State<WebSettingsScreen> {
                     children: ThemeService.pakistaniColors.keys.map((name) {
                       return Chip(
                         label: Text(name, style: const TextStyle(fontSize: 10)),
-                        backgroundColor: ThemeService.pakistaniColors[name]!.withOpacity(0.2),
+                        backgroundColor: ThemeService.pakistaniColors[name]!.withValues(alpha: 0.2),
                       );
                     }).toList(),
                   ),
@@ -702,7 +702,7 @@ class _WebSettingsScreenState extends State<WebSettingsScreen> {
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 8,
                 offset: const Offset(0, 2),
               ),

@@ -502,13 +502,14 @@ class _EditInvoiceScreenState extends State<EditInvoiceScreen> {
       return;
     }
 
-    final subtotal = _items.fold(0.0, (sum, item) => sum + item.amount);
+    final subtotal = _items.fold(0.0, (sum, item) => sum + item.lineTotal);
     final salesTaxAmount = (subtotal * _salesTaxRate) / 100;
     final total = subtotal + salesTaxAmount;
 
     final updatedInvoice = Invoice(
       id: widget.invoice.id,
       invoiceNumber: widget.invoice.invoiceNumber, // Keep original invoice number
+      customerId: widget.invoice.customerId, // Add required customerId
       customerName: _customerNameController.text,
       customerPhone: _customerPhoneController.text,
       customerEmail: _customerEmailController.text,
@@ -594,7 +595,7 @@ class _AddItemDialogState extends State<_AddItemDialog> {
                         if (product != null) {
                           _productNameController.text = product.name;
                           _descriptionController.text = product.description;
-                          _rateController.text = product.price.toString();
+                          _rateController.text = product.sellingPrice.toString();
                         }
                       });
                     },
@@ -699,9 +700,9 @@ class _AddItemDialogState extends State<_AddItemDialog> {
       invoiceId: '', // Will be set when updating invoice
       productName: _productNameController.text,
       description: _descriptionController.text,
-      quantity: quantity,
-      rate: rate,
-      amount: amount,
+      quantity: quantity.toDouble(),
+      unitPrice: rate,
+      lineTotal: amount,
     );
 
     widget.onItemAdded(item);
@@ -780,7 +781,7 @@ class _EditItemDialogState extends State<_EditItemDialog> {
                         if (product != null) {
                           _productNameController.text = product.name;
                           _descriptionController.text = product.description;
-                          _rateController.text = product.price.toString();
+                          _rateController.text = product.sellingPrice.toString();
                         }
                       });
                     },
@@ -885,9 +886,9 @@ class _EditItemDialogState extends State<_EditItemDialog> {
       invoiceId: widget.item.invoiceId,
       productName: _productNameController.text,
       description: _descriptionController.text,
-      quantity: quantity,
-      rate: rate,
-      amount: amount,
+      quantity: quantity.toDouble(),
+      unitPrice: rate,
+      lineTotal: amount,
     );
 
     widget.onItemUpdated(updatedItem);

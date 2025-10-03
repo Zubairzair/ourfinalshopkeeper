@@ -412,7 +412,7 @@ class _AdvancedInvoiceScreenState extends State<AdvancedInvoiceScreen>
             color: Colors.white,
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withOpacity(0.2),
+                color: Colors.grey.withValues(alpha: 0.2),
                 spreadRadius: 0,
                 blurRadius: 8,
                 offset: Offset(0, -2),
@@ -472,7 +472,7 @@ class _AdvancedInvoiceScreenState extends State<AdvancedInvoiceScreen>
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.2),
+              color: Colors.grey.withValues(alpha: 0.2),
               spreadRadius: 2,
               blurRadius: 8,
               offset: Offset(0, 4),
@@ -659,7 +659,7 @@ class _AdvancedInvoiceScreenState extends State<AdvancedInvoiceScreen>
                 Container(
                   padding: EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.1),
+                    color: color.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Icon(icon, color: color, size: 20),
