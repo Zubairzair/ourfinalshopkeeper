@@ -92,7 +92,7 @@ class InventoryService extends ChangeNotifier {
     await AuditService().logAction(
       action: 'create',
       entity: 'product',
-      entityId: product.id,
+      entityId: product.id ?? product.name,
       newData: product.toJson(),
     );
     
@@ -110,7 +110,7 @@ class InventoryService extends ChangeNotifier {
       await AuditService().logAction(
         action: 'update',
         entity: 'product',
-        entityId: updatedProduct.id,
+        entityId: updatedProduct.id ?? updatedProduct.name,
         oldData: oldProduct.toJson(),
         newData: updatedProduct.toJson(),
       );
@@ -182,7 +182,7 @@ class InventoryService extends ChangeNotifier {
       if (existingAlerts.isEmpty) {
         final alert = LowStockAlert(
           id: '${product.id}_${now.millisecondsSinceEpoch}',
-          productId: product.id,
+          productId: product.id ?? product.name,
           productName: product.name,
           currentStock: product.currentStock,
           minStockLevel: product.minStockLevel,

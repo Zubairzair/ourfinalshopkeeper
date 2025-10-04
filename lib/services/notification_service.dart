@@ -361,12 +361,34 @@ class NotificationService {
       await _notifications.show(
         title.hashCode,
         '🔔 $title',
-{{ ... }}
+        message,
+        notificationDetails,
+        payload: payload ?? 'system_notification',
+      );
+      debugPrint('System notification sent: $title');
+    } catch (e) {
+      debugPrint('Error sending system notification: $e');
+    }
+  }
+
+  // Backup and Sync Notifications
+  Future<void> sendBackupNotification({
+    required bool isSuccess,
+    required String message,
+  }) async {
+    if (!_isInitialized) await initialize();
+
+    const androidDetails = AndroidNotificationDetails(
+      'backup_notifications',
+      'Backup & Sync',
+      channelDescription: 'Backup and sync status notifications',
+      importance: Importance.low,
+      priority: Priority.low,
       icon: '@drawable/ic_backup',
       color: Color(0xFF00695C),
     );
 
-    final iosDetails = DarwinNotificationDetails(
+    const iosDetails = DarwinNotificationDetails(
       presentAlert: false,
       presentBadge: false,
       presentSound: false,
@@ -381,14 +403,13 @@ class NotificationService {
     final title = isSuccess ? 'Backup Successful' : 'Backup Failed';
 
     try {
-{{ ... }}
-        998, // Fixed ID for backup notifications
+      await _notifications.show(
+        998,
         '$emoji $title',
         message,
         notificationDetails,
         payload: 'backup_notification',
       );
-      
       debugPrint('Backup notification sent: $title');
     } catch (e) {
       debugPrint('Error sending backup notification: $e');
