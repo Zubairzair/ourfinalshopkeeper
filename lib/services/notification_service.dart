@@ -1,6 +1,7 @@
 // Notification service - alerts, reminders اور notifications
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import '../models/inventory_models.dart';
 import '../models/financial_models.dart';
@@ -79,7 +80,7 @@ class NotificationService {
       presentSound: true,
     );
 
-    const notificationDetails = NotificationDetails(
+    final notificationDetails = NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
     );
@@ -119,7 +120,7 @@ class NotificationService {
       presentSound: true,
     );
 
-    const notificationDetails = NotificationDetails(
+    final notificationDetails = NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
     );
@@ -159,7 +160,7 @@ class NotificationService {
       presentSound: true,
     );
 
-    const notificationDetails = NotificationDetails(
+    final notificationDetails = NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
     );
@@ -204,7 +205,7 @@ class NotificationService {
       presentSound: false,
     );
 
-    const notificationDetails = NotificationDetails(
+    final notificationDetails = NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
     );
@@ -257,7 +258,7 @@ class NotificationService {
       presentSound: true,
     );
 
-    const notificationDetails = NotificationDetails(
+    final notificationDetails = NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
     );
@@ -302,7 +303,7 @@ class NotificationService {
       presentSound: true,
     );
 
-    const notificationDetails = NotificationDetails(
+    final notificationDetails = NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
     );
@@ -345,13 +346,13 @@ class NotificationService {
       color: Color(0xFF00695C),
     );
 
-    const iosDetails = DarwinNotificationDetails(
+    final iosDetails = DarwinNotificationDetails(
       presentAlert: true,
       presentBadge: true,
       presentSound: true,
     );
 
-    const notificationDetails = NotificationDetails(
+    final notificationDetails = NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
     );
@@ -360,41 +361,18 @@ class NotificationService {
       await _notifications.show(
         title.hashCode,
         '🔔 $title',
-        message,
-        notificationDetails,
-        payload: payload ?? 'system_notification',
-      );
-      
-      debugPrint('System notification sent: $title');
-    } catch (e) {
-      debugPrint('Error sending system notification: $e');
-    }
-  }
-
-  // Backup and Sync Notifications
-  Future<void> sendBackupNotification({
-    required bool isSuccess,
-    required String message,
-  }) async {
-    if (!_isInitialized) await initialize();
-
-    const androidDetails = AndroidNotificationDetails(
-      'backup_notifications',
-      'Backup & Sync',
-      channelDescription: 'Backup and sync status notifications',
-      importance: Importance.low,
-      priority: Priority.low,
+{{ ... }}
       icon: '@drawable/ic_backup',
       color: Color(0xFF00695C),
     );
 
-    const iosDetails = DarwinNotificationDetails(
+    final iosDetails = DarwinNotificationDetails(
       presentAlert: false,
       presentBadge: false,
       presentSound: false,
     );
 
-    const notificationDetails = NotificationDetails(
+    final notificationDetails = NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
     );
@@ -403,7 +381,7 @@ class NotificationService {
     final title = isSuccess ? 'Backup Successful' : 'Backup Failed';
 
     try {
-      await _notifications.show(
+{{ ... }}
         998, // Fixed ID for backup notifications
         '$emoji $title',
         message,
@@ -456,58 +434,5 @@ class NotificationService {
     }
   }
 
-  // Send system notifications
-  Future<void> sendSystemNotification({
-    required String title,
-    required String message,
-    bool isImportant = false,
-  }) async {
-    if (!_isInitialized) await initialize();
 
-    final androidDetails = AndroidNotificationDetails(
-      'system_notifications',
-      'System Notifications',
-      channelDescription: 'General system notifications',
-      importance: isImportant ? Importance.high : Importance.defaultImportance,
-      priority: isImportant ? Priority.high : Priority.defaultPriority,
-      icon: '@drawable/ic_notification',
-      color: const Color(0xFF00695C),
-    );
-
-    const iosDetails = DarwinNotificationDetails(
-      presentAlert: true,
-      presentBadge: true,
-      presentSound: true,
-    );
-
-    final notificationDetails = NotificationDetails(
-      android: androidDetails,
-      iOS: iosDetails,
-    );
-
-    try {
-      await _notifications.show(
-        DateTime.now().millisecondsSinceEpoch % 100000,
-        title,
-        message,
-        notificationDetails,
-        payload: 'system_notification',
-      );
-      
-      debugPrint('System notification sent: $title');
-    } catch (e) {
-      debugPrint('Error sending system notification: $e');
-    }
-  }
-
-  // Send team notifications
-  Future<void> sendTeamNotification({
-    required String title,
-    required String message,
-    required String userId,
-    String? payload,
-  }) async {
-    // In a real implementation, this would filter by user preferences
-    await sendSystemNotification(title: title, message: message);
-  }
 }

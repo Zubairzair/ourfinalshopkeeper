@@ -423,22 +423,6 @@ class OfflineService extends ChangeNotifier {
     await _processPendingActions();
   }
 
-  // Clear all pending actions
-  Future<void> clearPendingActions() async {
-    _offlineQueue.clear();
-    await _saveOfflineQueue();
-    notifyListeners();
-    
-    await AuditService().logAction(
-      action: 'clear_offline_queue',
-      entity: 'offline_queue',
-      entityId: 'all',
-      newData: {'clearTime': DateTime.now().toIso8601String()},
-    );
-    
-    debugPrint('Cleared all pending offline actions');
-  }
-
   // Remove specific pending action
   Future<void> removePendingAction(String itemId) async {
     _offlineQueue.removeWhere((item) => item.id == itemId);

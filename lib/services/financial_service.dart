@@ -25,9 +25,9 @@ class FinancialService extends ChangeNotifier {
   bool get isLoading => _isLoading;
 
   // Analytics getters
-  double get totalReceivables => _accounts.where((a) => a.currentBalance > 0).fold(0, (sum, a) => sum + a.currentBalance);
-  double get totalPayables => _accounts.where((a) => a.currentBalance < 0).fold(0, (sum, a) => sum + a.currentBalance.abs());
-  double get totalExpenses => _expenses.fold(0, (sum, e) => sum + e.amount);
+  double get totalReceivables => _accounts.where((a) => a.currentBalance > 0).fold(0.0, (double sum, a) => sum + a.currentBalance);
+  double get totalPayables => _accounts.where((a) => a.currentBalance < 0).fold(0.0, (double sum, a) => sum + a.currentBalance.abs());
+  double get totalExpenses => _expenses.fold(0.0, (double sum, e) => sum + e.amount);
   List<CreditDebitAccount> get overdueAccounts => _accounts.where((a) => a.isOverdue).toList();
   List<PaymentReminder> get pendingReminders => _paymentReminders.where((r) => !r.isSent).toList();
 
@@ -150,6 +150,10 @@ class FinancialService extends ChangeNotifier {
         id: account.id,
         partyId: account.partyId,
         partyName: account.partyName,
+        name: account.name,
+        email: account.email,
+        phone: account.phone,
+        accountType: account.accountType,
         creditLimit: account.creditLimit,
         currentBalance: newBalance,
         transactions: updatedTransactions,

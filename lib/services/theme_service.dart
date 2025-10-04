@@ -132,10 +132,10 @@ class ThemeService extends ChangeNotifier {
       ),
       
       // Card theme
-      cardTheme: CardTheme(
+      cardTheme: const CardTheme(
         elevation: 4,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.all(Radius.circular(12)),
         ),
       ),
       

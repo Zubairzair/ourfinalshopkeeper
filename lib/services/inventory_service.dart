@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/inventory_models.dart';
+import '../models/enums.dart';
 import '../services/audit_service.dart';
 import '../services/notification_service.dart';
 
@@ -163,18 +164,22 @@ class InventoryService extends ChangeNotifier {
     
     // Clear old alerts for products that are no longer low stock
     _lowStockAlerts.removeWhere((alert) {
-      final product = _products.firstWhere((p) => p.id == alert.productId, orElse: () => null as Product);
+      Product? product;
+      try {
+        product = _products.firstWhere((p) => p.id == alert.productId);
+      } catch (_) {
+        product = null;
+      }
       return product == null || !product.isLowStock;
     });
     
     // Check for new low stock alerts
     for (final product in _products.where((p) => p.isLowStock)) {
-      final existingAlert = _lowStockAlerts.firstWhere(
+      final existingAlerts = _lowStockAlerts.where(
         (alert) => alert.productId == product.id && !alert.isResolved,
-        orElse: () => null as LowStockAlert,
       );
       
-      if (existingAlert == null) {
+      if (existingAlerts.isEmpty) {
         final alert = LowStockAlert(
           id: '${product.id}_${now.millisecondsSinceEpoch}',
           productId: product.id,
@@ -240,7 +245,7 @@ class InventoryService extends ChangeNotifier {
     return _products.where((product) {
       return product.name.toLowerCase().contains(query.toLowerCase()) ||
              product.category.toLowerCase().contains(query.toLowerCase()) ||
-             product.barcode.contains(query);
+             (product.barcode?.contains(query) ?? false);
     }).toList();
   }
 
@@ -260,7 +265,7 @@ class InventoryService extends ChangeNotifier {
     return _stockMovements
         .where((movement) => movement.productId == productId)
         .toList()
-      ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
+      ..sort((a, b) => b.date.compareTo(a.date));
   }
 
   Future<void> deleteProduct(String productId) async {

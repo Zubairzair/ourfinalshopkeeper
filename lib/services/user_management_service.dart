@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/user_models.dart';
+import '../models/enums.dart';
 import '../services/audit_service.dart';
 
 class UserManagementService extends ChangeNotifier {
@@ -327,16 +328,6 @@ class UserManagementService extends ChangeNotifier {
     } catch (e) {
       return null;
     }
-  }
-
-  Map<UserRole, int> getRoleDistribution() {
-    final Map<UserRole, int> distribution = {};
-    
-    for (final user in _users.where((u) => u.isActive)) {
-      distribution[user.role] = (distribution[user.role] ?? 0) + 1;
-    }
-    
-    return distribution;
   }
 
   List<AppUser> getRecentlyActiveUsers() {

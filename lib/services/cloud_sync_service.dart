@@ -504,27 +504,5 @@ class CloudSyncService extends ChangeNotifier {
     }
   }
 
-  // Manual backup creation
-  Future<String?> createManualBackup() async {
-    try {
-      _setSyncStatus(SyncStatus.syncing);
-      
-      final backupPath = await _createLocalBackup();
-      if (backupPath != null && isConnected) {
-        final uploadSuccess = await _uploadBackupToGoogleDrive(backupPath);
-        if (uploadSuccess) {
-          _setSyncStatus(SyncStatus.success);
-          return backupPath;
-        }
-      }
-      
-      _setSyncStatus(SyncStatus.error);
-      return null;
-    } catch (e) {
-      _lastError = 'Backup creation failed: $e';
-      _setSyncStatus(SyncStatus.error);
-      debugPrint('Manual backup error: $e');
-      return null;
-    }
-  }
+
 }

@@ -6,6 +6,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../services/audit_service.dart';
 import '../utils/currency_formatter.dart';
+import '../models/enums.dart';
 
 class WhatsAppService {
   static final WhatsAppService _instance = WhatsAppService._internal();
@@ -330,19 +331,20 @@ class WhatsAppService {
     message.writeln('*Items:*');
     for (int i = 0; i < items.length; i++) {
       final item = items[i];
-      final itemName = item['name'] ?? 'Item ${i + 1}';
-      final quantity = item['quantity'] ?? 1;
-      final price = (item['price'] ?? 0.0) as double;
-      final total = quantity * price;
+      final itemName = (item['name'] ?? 'Item ${i + 1}').toString();
+      final num qtyNum = (item['quantity'] ?? 1) as num;
+      final double quantity = qtyNum.toDouble();
+      final double price = ((item['price'] ?? 0) as num).toDouble();
+      final double total = quantity * price;
       
       message.writeln('${i + 1}. $itemName');
-      message.writeln('   Qty: $quantity × ${price.toPKR()} = ${total.toPKR()}');
+      message.writeln('   Qty: ${quantity.toStringAsFixed(quantity % 1 == 0 ? 0 : 2)} × ${price.toPKR()} = ${total.toPKR()}');
       message.writeln('');
     }
     
     // Total
     message.writeln('─────────────────────');
-    message.writeln('*Total Amount: ${totalAmount.toPKR()}*');
+    message.writeln('*Total Amount: ${totalAmount.toStringAsFixed(2)}*');
     message.writeln('─────────────────────');
     message.writeln('');
     
@@ -389,7 +391,7 @@ class WhatsAppService {
     // Payment details
     message.writeln('*Payment Details:*');
     message.writeln('Invoice: #$invoiceNumber');
-    message.writeln('Amount: *${amount.toPKR()}*');
+    message.writeln('Amount: *${amount.toStringAsFixed(2)}*');
     message.writeln('Due Date: ${dueDate.toString().split(' ')[0]}');
     message.writeln('');
     
@@ -448,19 +450,20 @@ class WhatsAppService {
     message.writeln('*Quoted Items:*');
     for (int i = 0; i < items.length; i++) {
       final item = items[i];
-      final itemName = item['name'] ?? 'Item ${i + 1}';
-      final quantity = item['quantity'] ?? 1;
-      final price = (item['price'] ?? 0.0) as double;
-      final total = quantity * price;
+      final itemName = (item['name'] ?? 'Item ${i + 1}').toString();
+      final num qtyNum = (item['quantity'] ?? 1) as num;
+      final double quantity = qtyNum.toDouble();
+      final double price = ((item['price'] ?? 0) as num).toDouble();
+      final double total = quantity * price;
       
       message.writeln('${i + 1}. $itemName');
-      message.writeln('   Qty: $quantity × ${price.toPKR()} = ${total.toPKR()}');
+      message.writeln('   Qty: ${quantity.toStringAsFixed(quantity % 1 == 0 ? 0 : 2)} × ${price.toStringAsFixed(2)} = ${total.toStringAsFixed(2)}');
       message.writeln('');
     }
     
     // Total
     message.writeln('─────────────────────');
-    message.writeln('*Total Quoted Amount: ${totalAmount.toPKR()}*');
+    message.writeln('*Total Quoted Amount: ${totalAmount.toStringAsFixed(2)}*');
     message.writeln('─────────────────────');
     message.writeln('');
     
@@ -507,11 +510,7 @@ class WhatsAppService {
       },
       {
         'name': 'Seasonal Greetings',
-        'template': '🌟 Season\'s Greetings!
-
-Wishing you and your family a wonderful [OCCASION]. Thank you for being our valued customer.
-
-Best wishes'
+        'template': '''🌟 Season's Greetings!\n\nWishing you and your family a wonderful [OCCASION]. Thank you for being our valued customer.\n\nBest wishes'''
       },
     ];
   }

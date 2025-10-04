@@ -236,60 +236,9 @@ enum Permission {
 }
 
 // User Roles
-enum UserRole {
-  admin,
-  manager,
-  staff,
-  viewer;
-
-  String get displayName {
-    switch (this) {
-      case UserRole.admin:
-        return 'Administrator';
-      case UserRole.manager:
-        return 'Manager';
-      case UserRole.staff:
-        return 'Staff';
-      case UserRole.viewer:
-        return 'Viewer';
-    }
-  }
-
-  List<Permission> get permissions {
-    switch (this) {
-      case UserRole.admin:
-        return Permission.values; // All permissions
-      case UserRole.manager:
-        return [
-          Permission.viewDashboard,
-          Permission.createInvoice,
-          Permission.viewInvoice,
-          Permission.editInvoice,
-          Permission.viewReports,
-          Permission.manageInventory,
-          Permission.manageCustomers,
-          Permission.manageVendors,
-          Permission.viewSettings,
-          Permission.exportData,
-        ];
-      case UserRole.staff:
-        return [
-          Permission.viewDashboard,
-          Permission.createInvoice,
-          Permission.viewInvoice,
-          Permission.editInvoice,
-          Permission.manageInventory,
-          Permission.manageCustomers,
-        ];
-      case UserRole.viewer:
-        return [
-          Permission.viewDashboard,
-          Permission.viewInvoice,
-          Permission.viewReports,
-        ];
-    }
-  }
-}
+// Note: UserRole is defined in `models/user_models.dart` to include
+// application-specific roles like owner/accountant. Keeping a single
+// authoritative definition avoids import conflicts.
 
 // Currency Types (for future expansion)
 enum CurrencyType {

@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/user_models.dart';
 import '../services/user_management_service.dart';
 import '../services/audit_service.dart';
 import '../services/notification_service.dart';
@@ -743,21 +742,5 @@ class CollaborationService extends ChangeNotifier {
     return user?.currentActivity;
   }
 
-  // Send team message (broadcast)
-  Future<void> sendTeamMessage({required String message}) async {
-    final currentUser = UserManagementService().currentUser;
-    if (currentUser == null) return;
 
-    final teamMessage = TeamMessage(
-      id: 'msg_${DateTime.now().millisecondsSinceEpoch}',
-      senderId: currentUser.id,
-      senderName: currentUser.name,
-      message: message,
-      timestamp: DateTime.now(),
-      recipientIds: [], // Broadcast to all
-      priority: MessagePriority.normal,
-    );
-
-    await addTeamMessage(teamMessage);
-  }
 }
