@@ -602,8 +602,8 @@ class _InventoryManagementScreenState extends State<InventoryManagementScreen>
               _buildDetailRow('Buying Price', product.costPrice.toPKR()),
               _buildDetailRow('Profit Margin', '${product.profitMargin.toStringAsFixed(1)}%'),
               _buildDetailRow('Stock Value', product.stockValue.toPKR()),
-              if (product.description?.isNotEmpty == true)
-                _buildDetailRow('Description', product.description!),
+              if (product.description.isNotEmpty)
+                _buildDetailRow('Description', product.description),
               _buildDetailRow('Created', product.createdAt.toString().split(' ')[0]),
               _buildDetailRow('Updated', product.updatedAt.toString().split(' ')[0]),
             ],
@@ -961,7 +961,7 @@ class _ProductDialogState extends State<ProductDialog> {
         currentStock: int.parse(_currentStockController.text),
         minStockLevel: int.parse(_minStockController.text),
         unit: _unitController.text.isEmpty ? 'pieces' : _unitController.text,
-        description: _descriptionController.text.isEmpty ? null : _descriptionController.text,
+        description: _descriptionController.text,
         createdAt: widget.product?.createdAt ?? now,
         updatedAt: now,
       );

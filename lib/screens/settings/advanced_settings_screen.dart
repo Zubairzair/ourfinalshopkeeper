@@ -9,6 +9,7 @@ import '../../services/offline_service.dart';
 import '../../services/collaboration_service.dart';
 import '../../services/notification_service.dart';
 import '../../models/user_models.dart';
+import '../../models/enums.dart';
 
 class AdvancedSettingsScreen extends StatefulWidget {
   const AdvancedSettingsScreen({Key? key}) : super(key: key);
@@ -987,71 +988,7 @@ class _AdvancedSettingsScreenState extends State<AdvancedSettingsScreen>
   }
 
   String _formatStatKey(String key) {
-    return key.replaceAll(RegExp(r'([A-Z])'), ' \$1').trim();
-  }
-
-  bool _canManageUsers() {
-    return context.read<UserManagementService>()
-        .checkPermission(Permission.manageUsers);
-  }
-
-  // Helper methods
-  bool _canManageUsers() {
-    final userService = context.read<UserManagementService>();
-    return userService.checkPermission(Permission.manageUsers);
-  }
-
-  Color _getRoleColor(UserRole role) {
-    switch (role) {
-      case UserRole.owner:
-        return Colors.purple;
-      case UserRole.manager:
-        return Colors.blue;
-      case UserRole.staff:
-        return Colors.green;
-      case UserRole.accountant:
-        return Colors.orange;
-      case UserRole.viewer:
-        return Colors.grey;
-    }
-  }
-
-  String _getThemeModeTitle(AppThemeMode mode) {
-    switch (mode) {
-      case AppThemeMode.system:
-        return 'System Default';
-      case AppThemeMode.light:
-        return 'Light Mode';
-      case AppThemeMode.dark:
-        return 'Dark Mode';
-    }
-  }
-
-  String _getThemeModeSubtitle(AppThemeMode mode) {
-    switch (mode) {
-      case AppThemeMode.system:
-        return 'Follow device settings';
-      case AppThemeMode.light:
-        return 'Always use light theme';
-      case AppThemeMode.dark:
-        return 'Always use dark theme';
-    }
-  }
-
-  Widget _buildSectionHeader(String title, IconData icon) {
-    return Row(
-      children: [
-        Icon(icon, size: 24),
-        const SizedBox(width: 12),
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ],
-    );
+    return key.replaceAll(RegExp(r'([A-Z])'), ' $1').trim();
   }
 
   void _showResetThemeDialog(ThemeService themeService) {

@@ -412,7 +412,7 @@ class _AdvancedInvoiceScreenState extends State<AdvancedInvoiceScreen>
             color: Colors.white,
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withValues(alpha: 0.2),
+                color: Colors.grey.withOpacity(0.2),
                 spreadRadius: 0,
                 blurRadius: 8,
                 offset: Offset(0, -2),
@@ -463,188 +463,6 @@ class _AdvancedInvoiceScreenState extends State<AdvancedInvoiceScreen>
     );
   }
 
-  Widget _buildPreviewTab() {
-    return SingleChildScrollView(
-      padding: EdgeInsets.all(16),
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.grey.withValues(alpha: 0.2),
-              spreadRadius: 2,
-              blurRadius: 8,
-              offset: Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Padding(
-          padding: EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Invoice Header
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'INVOICE',
-                        style: TextStyle(
-                          fontSize: 32,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.indigo[700],
-                        ),
-                      ),
-                      Text(
-                        _invoiceNumberController.text,
-                        style: TextStyle(fontSize: 18, color: Colors.grey[600]),
-                      ),
-                    ],
-                  ),
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: _getStatusColor(_invoiceStatus),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Text(
-                      _invoiceStatus.toUpperCase(),
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-
-              SizedBox(height: 32),
-
-              // Dates and Customer Info
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Bill To:',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.grey[700],
-                          ),
-                        ),
-                        SizedBox(height: 8),
-                        Text(
-                          _customerController.text.isNotEmpty
-                              ? _customerController.text
-                              : 'Customer Name',
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                        ),
-                        if (_customerAddressController.text.isNotEmpty)
-                          Text(_customerAddressController.text, style: TextStyle(color: Colors.grey[600])),
-                        if (_customerPhoneController.text.isNotEmpty)
-                          Text(_customerPhoneController.text, style: TextStyle(color: Colors.grey[600])),
-                      ],
-                    ),
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      _buildPreviewField('Invoice Date:', '${_invoiceDate.day}/${_invoiceDate.month}/${_invoiceDate.year}'),
-                      _buildPreviewField('Due Date:', '${_dueDate.day}/${_dueDate.month}/${_dueDate.year}'),
-                      _buildPreviewField('Terms:', _paymentTerms),
-                    ],
-                  ),
-                ],
-              ),
-
-              SizedBox(height: 32),
-
-              // Items Table
-              Container(
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.grey[300]!),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Column(
-                  children: [
-                    Container(
-                      padding: EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: Colors.grey[100],
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(8),
-                          topRight: Radius.circular(8),
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(flex: 3, child: Text('Description', style: TextStyle(fontWeight: FontWeight.bold))),
-                          Expanded(flex: 1, child: Text('Qty', style: TextStyle(fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
-                          Expanded(flex: 2, child: Text('Rate', style: TextStyle(fontWeight: FontWeight.bold), textAlign: TextAlign.right)),
-                          Expanded(flex: 2, child: Text('Amount', style: TextStyle(fontWeight: FontWeight.bold), textAlign: TextAlign.right)),
-                        ],
-                      ),
-                    ),
-                    ..._items.map((item) => Container(
-                      padding: EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        border: Border(top: BorderSide(color: Colors.grey[200]!)),
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(flex: 3, child: Text(item.description)),
-                          Expanded(flex: 1, child: Text('${item.quantity}', textAlign: TextAlign.center)),
-                          Expanded(flex: 2, child: Text(item.unitPrice.toPKR(), textAlign: TextAlign.right)),
-                          Expanded(flex: 2, child: Text(item.total.toPKR(), textAlign: TextAlign.right, style: TextStyle(fontWeight: FontWeight.w600))),
-                        ],
-                      ),
-                    )).toList(),
-                  ],
-                ),
-              ),
-
-              SizedBox(height: 24),
-
-              // Totals
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      _buildTotalRow('Subtotal:', _subtotal.toPKR()),
-                      if (_discount > 0) _buildTotalRow('Discount:', '-${_discount.toPKR()}', color: Colors.red[600]),
-                      Divider(thickness: 2),
-                      _buildTotalRow('Total:', _total.toPKR(), isTotal: true),
-                    ],
-                  ),
-                ],
-              ),
-
-              if (_notesController.text.isNotEmpty) ...[
-                SizedBox(height: 32),
-                Text(
-                  'Notes:',
-                  style: TextStyle(fontWeight: FontWeight.bold, color: Colors.grey[700]),
-                ),
-                SizedBox(height: 8),
-                Text(_notesController.text, style: TextStyle(color: Colors.grey[600])),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _buildSectionCard(String title, IconData icon, Color color, List<Widget> children) {
     return Card(
       elevation: 4,
@@ -659,7 +477,7 @@ class _AdvancedInvoiceScreenState extends State<AdvancedInvoiceScreen>
                 Container(
                   padding: EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.1),
+                    color: color.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Icon(icon, color: color, size: 20),
@@ -825,12 +643,11 @@ class _AdvancedInvoiceScreenState extends State<AdvancedInvoiceScreen>
               item.description,
               style: TextStyle(fontSize: 16),
             ),
-            SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text('Qty: ${item.quantity}'),
-                Text('Rate: ${item.unitPrice.toPKR()}'),
+                Text('Rate: ${item.rate.toPKR()}'),
                 Text(
                   'Total: ${item.total.toPKR()}',
                   style: TextStyle(

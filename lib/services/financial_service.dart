@@ -327,7 +327,7 @@ class FinancialService extends ChangeNotifier {
     final totalRevenue = periodCashFlow.where((c) => c.type == 'income').fold(0.0, (sum, c) => sum + c.amount);
     final totalExpenses = periodCashFlow.where((c) => c.type == 'expense').fold(0.0, (sum, c) => sum + c.amount);
     final netProfit = totalRevenue - totalExpenses;
-    final profitMargin = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
+    final profitMargin = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0.0;
     
     // Category-wise analysis
     final Map<String, double> categoryWiseProfit = {};
@@ -343,7 +343,7 @@ class FinancialService extends ChangeNotifier {
       startDate: startDate,
       endDate: endDate,
       totalRevenue: totalRevenue,
-      totalCosts: 0, // Would need inventory integration
+      totalCosts: 0.0, // Would need inventory integration
       grossProfit: totalRevenue, // Simplified
       totalExpenses: totalExpenses,
       netProfit: netProfit,
@@ -354,20 +354,15 @@ class FinancialService extends ChangeNotifier {
   }
 
   Map<String, double> getCategoryWiseStockValue() {
-    final Map<String, double> categoryValues = {};
-    
-    for (final product in _products) {
-      categoryValues[product.category] = 
-          (categoryValues[product.category] ?? 0.0) + product.stockValue.toDouble();
-    }
-    
-    return categoryValues;
+    // TODO: Move this to InventoryService or inject InventoryService here.
+    // FinancialService does not have access to products; return empty for now.
+    return <String, double>{};
   }
 
   List<CashFlowEntry> getCashFlowForPeriod(DateTime startDate, DateTime endDate) {
-    return _cashFlowEntries.where((entry) => 
-        entry.date.isAfter(startDate) && entry.date.isBefore(endDate)
-{{ ... }}
+    return _cashFlowEntries
+        .where((entry) => entry.date.isAfter(startDate) && entry.date.isBefore(endDate))
+        .toList()
       ..sort((a, b) => b.date.compareTo(a.date));
   }
 
