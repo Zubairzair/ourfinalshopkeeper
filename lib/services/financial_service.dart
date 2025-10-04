@@ -335,7 +335,7 @@ class FinancialService extends ChangeNotifier {
     
     for (final entry in periodCashFlow) {
       categoryWiseProfit[entry.category] = 
-          (categoryWiseProfit[entry.category] ?? 0) + 
+          (categoryWiseProfit[entry.category] ?? 0.0) + 
           (entry.type == 'income' ? entry.amount : -entry.amount);
     }
     
@@ -353,27 +353,27 @@ class FinancialService extends ChangeNotifier {
     );
   }
 
-  Map<ExpenseCategory, double> getExpensesByCategory() {
-    final Map<ExpenseCategory, double> categoryTotals = {};
+  Map<String, double> getCategoryWiseStockValue() {
+    final Map<String, double> categoryValues = {};
     
-    for (final expense in _expenses) {
-      categoryTotals[expense.category] = 
-          (categoryTotals[expense.category] ?? 0) + expense.amount;
+    for (final product in _products) {
+      categoryValues[product.category] = 
+          (categoryValues[product.category] ?? 0.0) + product.stockValue.toDouble();
     }
     
-    return categoryTotals;
+    return categoryValues;
   }
 
   List<CashFlowEntry> getCashFlowForPeriod(DateTime startDate, DateTime endDate) {
     return _cashFlowEntries.where((entry) => 
         entry.date.isAfter(startDate) && entry.date.isBefore(endDate)
-    ).toList()
+{{ ... }}
       ..sort((a, b) => b.date.compareTo(a.date));
   }
 
   double getCashFlowBalance(DateTime startDate, DateTime endDate) {
     final periodEntries = getCashFlowForPeriod(startDate, endDate);
-    double balance = 0;
+    double balance = 0.0;
     
     for (final entry in periodEntries) {
       if (entry.type == 'income') {

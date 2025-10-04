@@ -121,21 +121,21 @@ class ThemeService extends ChangeNotifier {
       appBarTheme: AppBarTheme(
         backgroundColor: _primaryColor,
         foregroundColor: Colors.white,
-        elevation: 2,
+        elevation: 2.0,
         centerTitle: true,
         titleTextStyle: TextStyle(
           fontFamily: _fontFamily,
-          fontSize: 20,
+          fontSize: 20.0,
           fontWeight: FontWeight.w600,
           color: Colors.white,
         ),
       ),
       
       // Card theme
-      cardTheme: const CardTheme(
-        elevation: 4,
+      cardTheme: const CardThemeData(
+        elevation: 4.0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(12)),
+          borderRadius: BorderRadius.all(Radius.circular(12.0)),
         ),
       ),
       
@@ -144,11 +144,11 @@ class ThemeService extends ChangeNotifier {
         style: ElevatedButton.styleFrom(
           backgroundColor: _primaryColor,
           foregroundColor: Colors.white,
-          elevation: 3,
+          elevation: 3.0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(8.0),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
         ),
       ),
       
@@ -169,13 +169,13 @@ class ThemeService extends ChangeNotifier {
       // Input decoration theme
       inputDecorationTheme: InputDecorationTheme(
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(8.0),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: _primaryColor, width: 2),
+          borderRadius: BorderRadius.circular(8.0),
+          borderSide: BorderSide(color: _primaryColor, width: 2.0),
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
       ),
       
       // Text themes
@@ -213,19 +213,19 @@ class ThemeService extends ChangeNotifier {
       appBarTheme: AppBarTheme(
         backgroundColor: _primaryColor,
         foregroundColor: Colors.white,
-        elevation: 2,
+        elevation: 2.0,
         centerTitle: true,
         titleTextStyle: TextStyle(
           fontFamily: _fontFamily,
-          fontSize: 20,
+          fontSize: 20.0,
           fontWeight: FontWeight.w600,
           color: Colors.white,
         ),
       ),
       
       // Card theme
-      cardTheme: const CardTheme(
-        elevation: 4,
+      cardTheme: const CardThemeData(
+        elevation: 4.0,
         color: Color(0xFF2C2C2C),
       ),
       
@@ -234,11 +234,11 @@ class ThemeService extends ChangeNotifier {
         style: ElevatedButton.styleFrom(
           backgroundColor: _primaryColor,
           foregroundColor: Colors.white,
-          elevation: 3,
+          elevation: 3.0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(8.0),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
         ),
       ),
       
@@ -259,14 +259,14 @@ class ThemeService extends ChangeNotifier {
       // Input decoration theme
       inputDecorationTheme: InputDecorationTheme(
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(8.0),
           borderSide: const BorderSide(color: Colors.grey),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: _primaryColor, width: 2),
+          borderRadius: BorderRadius.circular(8.0),
+          borderSide: BorderSide(color: _primaryColor, width: 2.0),
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
         fillColor: const Color(0xFF2C2C2C),
         filled: true,
       ),
