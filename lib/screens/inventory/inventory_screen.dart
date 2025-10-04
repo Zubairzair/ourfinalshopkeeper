@@ -101,7 +101,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                             _selectedCategory = category;
                           });
                         },
-                        selectedColor: const Color(0xFF1976D2).withOpacity(0.2),
+                        selectedColor: const Color(0xFF1976D2).withValues(alpha: 0.2),
                         checkmarkColor: const Color(0xFF1976D2),
                       ),
                     );
@@ -273,7 +273,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: Colors.red.withOpacity(0.1),
+                      color: Colors.red.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Text(
@@ -291,7 +291,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: const Color(0xFF1976D2).withOpacity(0.1),
+                color: const Color(0xFF1976D2).withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -438,7 +438,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
             onPressed: () {
               final newQuantity = int.tryParse(controller.text);
               if (newQuantity != null && newQuantity >= 0) {
-                provider.updateStock(product.id, newQuantity);
+                provider.updateStock(product.id ?? '', newQuantity);
                 Navigator.pop(context);
               }
             },
@@ -462,7 +462,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
           ),
           TextButton(
             onPressed: () {
-              provider.deleteProduct(product.id);
+              provider.deleteProduct(product.id ?? '');
               Navigator.pop(context);
             },
             style: TextButton.styleFrom(

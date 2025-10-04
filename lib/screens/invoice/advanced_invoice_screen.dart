@@ -75,6 +75,122 @@ class _AdvancedInvoiceScreenState extends State<AdvancedInvoiceScreen>
     PKRFormatter.initialize();
   }
 
+  Widget _buildPreviewTab() {
+    return SingleChildScrollView(
+      padding: EdgeInsets.all(16),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 12,
+              offset: Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('INVOICE', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Colors.indigo[700])),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: _getStatusColor(_invoiceStatus),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Text(_invoiceStatus.toUpperCase(), style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
+                  ),
+                ],
+              ),
+              SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(child: _buildPreviewField('Invoice #:', _invoiceNumberController.text)),
+                  Expanded(child: _buildPreviewField('Date:', '${_invoiceDate.day}/${_invoiceDate.month}/${_invoiceDate.year}')),
+                  Expanded(child: _buildPreviewField('Due:', '${_dueDate.day}/${_dueDate.month}/${_dueDate.year}')),
+                ],
+              ),
+              SizedBox(height: 16),
+              if (_customerController.text.isNotEmpty)
+                _buildPreviewField('Bill To:', _customerController.text),
+              if (_customerAddressController.text.isNotEmpty)
+                _buildPreviewField('Address:', _customerAddressController.text),
+              if (_customerPhoneController.text.isNotEmpty)
+                _buildPreviewField('Phone:', _customerPhoneController.text),
+
+              SizedBox(height: 16),
+              Container(
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey[300]!),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Column(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.grey[100],
+                        borderRadius: BorderRadius.only(topLeft: Radius.circular(8), topRight: Radius.circular(8)),
+                      ),
+                      child: Row(
+                        children: const [
+                          Expanded(flex: 3, child: Text('Description', style: TextStyle(fontWeight: FontWeight.bold))),
+                          Expanded(flex: 1, child: Text('Qty', style: TextStyle(fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
+                          Expanded(flex: 2, child: Text('Rate', style: TextStyle(fontWeight: FontWeight.bold), textAlign: TextAlign.right)),
+                          Expanded(flex: 2, child: Text('Amount', style: TextStyle(fontWeight: FontWeight.bold), textAlign: TextAlign.right)),
+                        ],
+                      ),
+                    ),
+                    ..._items.map((item) => Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Row(
+                        children: [
+                          Expanded(flex: 3, child: Text(item.description)),
+                          Expanded(flex: 1, child: Text('${item.quantity}', textAlign: TextAlign.center)),
+                          Expanded(flex: 2, child: Text(item.rate.toPKR(), textAlign: TextAlign.right)),
+                          Expanded(flex: 2, child: Text(item.total.toPKR(), textAlign: TextAlign.right)),
+                        ],
+                      ),
+                    )),
+                  ],
+                ),
+              ),
+
+              SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      _buildTotalRow('Subtotal:', _subtotal.toPKR()),
+                      if (_discount > 0) _buildTotalRow('Discount:', '-${_discount.toPKR()}', color: Colors.red[600]),
+                      Divider(thickness: 2),
+                      _buildTotalRow('Total:', _total.toPKR(), isTotal: true),
+                    ],
+                  ),
+                ],
+              ),
+              if (_notesController.text.isNotEmpty) ...[
+                SizedBox(height: 24),
+                Text('Notes:', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.grey[700])),
+                SizedBox(height: 8),
+                Text(_notesController.text),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   void _addSampleItem() {
     _items.add(InvoiceItem(
       description: 'Sample Product',

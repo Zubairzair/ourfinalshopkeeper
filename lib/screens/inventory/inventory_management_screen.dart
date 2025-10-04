@@ -370,13 +370,13 @@ class _InventoryManagementScreenState extends State<InventoryManagementScreen>
             if (!alert.isRead)
               IconButton(
                 icon: const Icon(Icons.mark_email_read),
-                onPressed: () => inventoryService.markAlertAsRead(alert.id),
+                onPressed: () => inventoryService.markAlertAsRead(alert.id ?? ''),
                 tooltip: 'Mark as Read',
               ),
             if (!alert.isResolved)
               IconButton(
                 icon: const Icon(Icons.check),
-                onPressed: () => inventoryService.resolveAlert(alert.id),
+                onPressed: () => inventoryService.resolveAlert(alert.id ?? ''),
                 tooltip: 'Resolve',
               ),
           ],
@@ -595,7 +595,7 @@ class _InventoryManagementScreenState extends State<InventoryManagementScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildDetailRow('Category', product.category),
-              _buildDetailRow('Barcode', product.barcode),
+              _buildDetailRow('Barcode', product.barcode ?? '-'),
               _buildDetailRow('Current Stock', '${product.currentStock} ${product.unit}'),
               _buildDetailRow('Min Stock Level', '${product.minStockLevel} ${product.unit}'),
               _buildDetailRow('Selling Price', product.sellingPrice.toPKR()),
@@ -688,7 +688,7 @@ class _InventoryManagementScreenState extends State<InventoryManagementScreen>
                 final adjustedQuantity = adjustmentType == 'out' ? -quantity : quantity;
                 
                 await context.read<InventoryService>().adjustStock(
-                  product.id,
+                  product.id ?? '',
                   adjustedQuantity,
                   reasonController.text,
                   context.read<UserManagementService>().currentUser!.id,
@@ -698,7 +698,7 @@ class _InventoryManagementScreenState extends State<InventoryManagementScreen>
                 await context.read<CollaborationService>().recordActivity(
                   activityType: ActivityType.stockAdjusted,
                   entity: 'product',
-                  entityId: product.id,
+                  entityId: product.id ?? '',
                   description: 'Adjusted stock for ${product.name}: $adjustedQuantity ${product.unit}',
                   isImportant: true,
                 );
@@ -718,7 +718,7 @@ class _InventoryManagementScreenState extends State<InventoryManagementScreen>
   }
 
   void _showProductHistory(Product product) {
-    final movements = context.read<InventoryService>().getMovementsByProduct(product.id);
+    final movements = context.read<InventoryService>().getMovementsByProduct(product.id ?? '');
     
     showDialog(
       context: context,
@@ -757,13 +757,13 @@ class _InventoryManagementScreenState extends State<InventoryManagementScreen>
           ),
           TextButton(
             onPressed: () async {
-              await context.read<InventoryService>().deleteProduct(product.id);
+              await context.read<InventoryService>().deleteProduct(product.id ?? '');
               
               // Record team activity
               await context.read<CollaborationService>().recordActivity(
                 activityType: ActivityType.productAdded,
                 entity: 'product',
-                entityId: product.id,
+                entityId: product.id ?? '',
                 description: 'Deleted product: ${product.name}',
                 isImportant: true,
               );
@@ -974,7 +974,7 @@ class _ProductDialogState extends State<ProductDialog> {
         await collaborationService.recordActivity(
           activityType: ActivityType.productAdded,
           entity: 'product',
-          entityId: product.id,
+          entityId: product.id ?? '',
           description: 'Added new product: ${product.name}',
           isImportant: true,
         );
@@ -983,7 +983,7 @@ class _ProductDialogState extends State<ProductDialog> {
         await collaborationService.recordActivity(
           activityType: ActivityType.productAdded,
           entity: 'product',
-          entityId: product.id,
+          entityId: product.id ?? '',
           description: 'Updated product: ${product.name}',
         );
       }

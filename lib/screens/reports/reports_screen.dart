@@ -188,7 +188,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 Expanded(
                   child: _buildMetricCard(
                     'Total Sales',
-                    'Rs.${provider.totalSales.toStringAsFixed(2)}',
+                    'Rs.${provider.totalRevenue.toStringAsFixed(2)}',
                     Icons.trending_up,
                     Colors.green,
                   ),
@@ -276,9 +276,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -340,7 +340,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                       barWidth: 3,
                       belowBarData: BarAreaData(
                         show: true,
-                        color: const Color(0xFF1976D2).withOpacity(0.1),
+                        color: const Color(0xFF1976D2).withValues(alpha: 0.1),
                       ),
                     ),
                   ],
@@ -512,8 +512,8 @@ class _ReportsScreenState extends State<ReportsScreen> {
             ...recentInvoices.map((invoice) => ListTile(
               leading: CircleAvatar(
                 backgroundColor: invoice.status == 'paid'
-                    ? Colors.green.withOpacity(0.1)
-                    : Colors.orange.withOpacity(0.1),
+                    ? Colors.green.withValues(alpha: 0.1)
+                    : Colors.orange.withValues(alpha: 0.1),
                 child: Icon(
                   invoice.status == 'paid' ? Icons.check : Icons.pending,
                   color: invoice.status == 'paid' ? Colors.green : Colors.orange,
@@ -644,7 +644,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
             const SizedBox(height: 12),
             ...products.take(5).map((product) => ListTile(
               leading: CircleAvatar(
-                backgroundColor: const Color(0xFF1976D2).withOpacity(0.1),
+                backgroundColor: const Color(0xFF1976D2).withValues(alpha: 0.1),
                 child: const Icon(Icons.inventory, color: Color(0xFF1976D2)),
               ),
               title: Text(product.name),

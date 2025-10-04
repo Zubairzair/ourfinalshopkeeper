@@ -972,23 +972,14 @@ class _AdvancedSettingsScreenState extends State<AdvancedSettingsScreen>
     }
   }
 
-  IconData _getActionIcon(String action) {
-    switch (action) {
-      case 'create':
-        return Icons.add;
-      case 'update':
-        return Icons.edit;
-      case 'delete':
-        return Icons.delete;
-      case 'sync':
-        return Icons.sync;
-      default:
-        return Icons.help;
-    }
+  // Permissions helper
+  bool _canManageUsers() {
+    final userService = context.read<UserManagementService>();
+    return userService.checkPermission(Permission.manageUsers);
   }
 
   String _formatStatKey(String key) {
-    return key.replaceAll(RegExp(r'([A-Z])'), ' $1').trim();
+    return key.replaceAllMapped(RegExp(r'([A-Z])'), (m) => ' ${m.group(1)}').trim();
   }
 
   void _showResetThemeDialog(ThemeService themeService) {
